@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --theme-app-bg: #eef2f1;
+    --theme-shell-bg: #19211f;
+    --theme-shell-text: #ffffff;
+    --theme-primary: #216b59;
+    --theme-primary-hover: #185444;
+    --theme-primary-soft: #dff4ec;
+    --theme-primary-text: #ffffff;
+    --theme-panel: #ffffff;
+    --theme-panel-muted: #fbfaf7;
+    --theme-focus: #d5efe7;
+    --theme-scrollbar-thumb: #9fb8af;
+    --theme-scrollbar-thumb-hover: #7fa398;
+    --theme-scrollbar-track: #e9eeec;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-y: auto;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--theme-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    min-height: 44px;
+    border: 2px solid var(--theme-scrollbar-track);
+    border-radius: 999px;
+    background: var(--theme-scrollbar-thumb);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--theme-scrollbar-track);
+  }
+}
+
+@layer components {
+  .theme-app {
+    background: var(--theme-app-bg);
+  }
+
+  .theme-shell {
+    background: var(--theme-shell-bg);
+    color: var(--theme-shell-text);
+  }
+
+  .theme-shell-logo {
+    background: var(--theme-primary-soft);
+    color: var(--theme-shell-bg);
+  }
+
+  .theme-shell-muted {
+    color: color-mix(in srgb, var(--theme-shell-text) 64%, transparent);
+  }
+
+  .theme-nav-active {
+    background: var(--theme-primary);
+    color: var(--theme-primary-text);
+  }
+
+  .theme-primary-button {
+    background: var(--theme-primary);
+    color: var(--theme-primary-text);
+  }
+
+  .theme-primary-button:hover:not(:disabled) {
+    background: var(--theme-primary-hover);
+  }
+
+  .theme-primary-button:disabled {
+    background: #d6d3d1;
+    color: #78716c;
+  }
+
+  .theme-focus-ring:focus {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 2px var(--theme-focus);
+  }
+
+  .sftp-editor-surface > div,
+  .sftp-editor-surface .cm-theme,
+  .sftp-editor-surface .cm-editor {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .sftp-editor-surface .cm-scroller {
+    height: 100%;
+    overflow: auto;
+  }
+}

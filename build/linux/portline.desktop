@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Portline
+Comment=SSH, SFTP, and tunnel desktop client
+Exec=portline
+Icon=portline
+Categories=Utility;Network;RemoteAccess;
+Terminal=false
+NoDisplay=false
+DBusActivatable=false
+StartupNotify=true
+StartupWMClass=portline
